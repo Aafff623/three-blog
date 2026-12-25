@@ -1,6 +1,6 @@
 # Three-Blog
 
-基于 Hugo Extended + LoveIt 主题的静态博客，源码在 GitHub，GitHub Actions 构建后直接上传到 Cloudflare Pages。
+基于 Hugo Extended + LoveIt 主题的静态双语个人博客（**threeblog** / **threetwoa**），默认中文（`/`）、英文在 `/en/`。源码托管在 GitHub，经 GitHub Actions 构建后直接部署到 Cloudflare Pages。
 
 线上地址：
 
@@ -11,18 +11,24 @@
 
 ```text
 three-blog/
-├── .github/workflows/deploy.yml   # push 到 main 后安装 Hugo + Dart Sass，构建并部署到 Cloudflare Pages
+├── .github/workflows/deploy.yml   # push 到 main 后构建并部署到 Cloudflare Pages
 ├── .vscode/
 │   ├── extensions.json            # 推荐扩展
 │   └── tasks.json                 # Hugo: server / Hugo: build 任务
-├── assets/                        # Hugo Pipes 资源目录（含 LoveIt exampleSite 的 css/images/music）
-├── content/                       # 多语言内容（en 默认 + zh-cn），含 LoveIt exampleSite 示例文章与分类/标签/关于页
+├── archetypes/
+│   └── default.md                 # 新建文章默认模板（author: threetwoa, draft: true）
+├── assets/
+│   ├── css/                       # _custom.scss / _override.scss（空注释占位，保留）
+│   └── images/                    # avatar.png / social-preview.png
+├── content/
+│   ├── about/                     # 关于页（index.zh-cn.md / index.en.md）
+│   ├── categories/documentation/  # 预留的「文档 / Docs」空分类页，确保导航不 404
 │   └── posts/
-│       └── hello.md               # 原初始示例文章（已设 draft: true，不影响首页基线顺序）
-├── static/                        # 静态文件（favicon、manifest、_redirects、images/ 等）
+│       └── basic-markdown-syntax/ # 保留的 Markdown 基础语法参考（双语 + featured-image.png）
+├── static/                        # favicon 系列、site.webmanifest、images/.gitkeep
 ├── themes/LoveIt/                 # 主题（git submodule）
-├── frontmatter.json               # Front Matter CMS 配置
-├── hugo.toml                      # 站点配置（同步自 LoveIt exampleSite，仅调整 baseURL 与移除 themesDir）
+├── frontmatter.json               # Front Matter CMS 配置（Page Bundle 模式）
+├── hugo.toml                      # 站点配置（zh-cn 默认，threeblog / threetwoa）
 └── .gitignore                     # 排除 public/、resources/_gen/ 等
 ```
 
@@ -30,120 +36,93 @@ three-blog/
 
 | 组件 | 版本 / 信息 |
 | --- | --- |
-| Hugo Extended | `v0.167.0`（`hugo v0.167.0-3fff6fb5c267dacb26280c78dbe8c344054249c8+extended windows/amd64`） |
-| Dart Sass | `2.3.0`（嵌入式协议 `3.4.0`；Windows 本地位于 `D:\Tools\dart-sass`，CI 通过 `npm install -g sass-embedded@2.3.0` 安装） |
+| Hugo Extended | `v0.167.0`（`+extended`） |
+| Dart Sass | `2.3.0`（Windows 本地位于 `D:\Tools\dart-sass`，CI 通过 `npm install -g sass-embedded@2.3.0` 安装） |
 | LoveIt | `v0.4.5`，commit `2cba9763f87a95c7ad8743cc2a9d73d172df3aa7` |
-| LoveIt `min_version` | `0.146.0`（见 `themes/LoveIt/theme.toml`） |
-| 搜索 | Fuse.js（`type = "fuse"`，由 Hugo 直接生成 `index.json`；未启用 Pagefind） |
+| LoveIt `min_version` | `0.146.0` |
+| 默认语言 / 副语言 | `zh-cn`（`/`，无子目录前缀）/ `en`（`/en/`） |
+| 永久链接 | `posts = ":contentbasename"`（如 `/basic-markdown-syntax/`、`/en/basic-markdown-syntax/`） |
+| 搜索 | Fuse.js（`type = "fuse"`，由 Hugo 生成 `/index.json`、`/en/index.json`） |
 
-LoveIt 使用 SCSS / Hugo Pipes，必须用 **extended** 版 Hugo；此外官方 `exampleSite` 的 `Extended Shortcodes` 文章使用了 `style` shortcode，会调用 **Dart Sass**（`godartsass/v2` 通过 `sass --embedded` 通信），仅安装 Hugo Extended 或纯 JS 版 `sass` 会构建失败。
+### 关于 CI 中的 Dart Sass
 
-当前基线直接同步自 `themes/LoveIt/exampleSite/`，配置里的相对修改仅两处：
+阶段 3+4 实测在**清除 `resources/_gen/` 缓存且 PATH 不含 `dart-sass`** 的环境下执行 `hugo --minify --cleanDestinationDir`，会因 `content/posts/basic-markdown-syntax/index.zh-cn.md` 和 `index.en.md` 中仍使用 `{{< style "text-align: right;" >}}` 短代码而触发 `TOCSS-DART` 构建失败。
 
-- `baseURL = "https://blog.threetwoa.live/"`（替换 `https://example.com`）
-- 移除 `themesDir = "../.."`（因为主题已作为 submodule 放在 `themes/LoveIt`）
-- 已清空上游 `exampleSite/hugo.toml` 的 Mapbox `accessToken = ""`（因 GitHub Push Protection 拦截；如需启用 Mapbox 短代码地图，自行填入自己的 token，建议通过环境变量或本地配置管理）
-- `content/posts/hello.md` 保留但设为 `draft: true`，避免压在首页顶部打乱与官方演示站的顺序
+因此当前 `.github/workflows/deploy.yml` **暂时保留**了 `Setup Node.js` 与 `Install Dart Sass` 步骤；本机 `D:\Tools\dart-sass` 也保持不动。
 
-`themes/LoveIt/exampleSite/config-legacy.toml` 与 `config-imaging-legacy.toml` 仅用于旧版 Hugo（`< 0.158` / `< 0.163`），当前 `v0.167.0` 无需引入。
+> 如果日后不再使用 `style` 短代码（并将 `basic-markdown-syntax` 第 51 行改为普通 HTML 如 `<div style="text-align: right;">`），可安全移除 `deploy.yml` 中的 `Setup Node.js` 和 `Install Dart Sass` 步骤。相反，若后续新增文章需要 `style` 短代码或修改 `_custom.scss` / `_override.scss`，按当前步骤保留 Dart Sass 即可。
 
-升级 Hugo 前先对照 LoveIt 的 `theme.toml`、`package.json` 与仓库 issue，改完跑一遍 `hugo --minify` 确认没有新警告；升级后同步修改 `.github/workflows/deploy.yml` 里的 `hugo-version`、Dart Sass 版本和本节表格。
+## 本地依赖与克隆
 
-## 本地依赖安装（Hugo Extended + Dart Sass）
+```bash
+git clone --recurse-submodules https://github.com/Aafff623/three-blog.git
+cd three-blog
+# 若克隆时漏了子模块：
+git submodule update --init --recursive
+```
 
-本机已将以下工具安装到用户目录 / `D:\Tools` 并写入用户级 `Path`，不依赖管理员权限：
+本机（Windows）工具位置：
 
 ```text
 C:\Users\Lenovo\AppData\Local\Programs\hugo\0.167.0\hugo.exe
 D:\Tools\dart-sass\sass.bat
 ```
 
-手动安装 Hugo Extended（Windows）：
+不要用纯 JS 版 `npm install sass` 代替 `sass-embedded`，它不支持 `--embedded` 协议。
 
-1. 从 GitHub Releases 下载 `hugo_extended_0.167.0_windows-amd64.zip`（注意文件名带 `extended`）。
-2. 解压到 `%LOCALAPPDATA%\Programs\hugo\0.167.0\`。
-3. 把该目录加入用户级 `Path`，重开终端后执行 `hugo version`，输出里必须含 `+extended`。
+## 双语文章写作工作流（Page Bundle）
 
-手动安装 Dart Sass（Windows）：
+每篇文章使用独立文件夹（Page Bundle），中英文和配图放在一起：
 
-- 方式 A（推荐，与 LoveIt `package.json` 保持一致）：在临时目录执行 `npm install sass-embedded@2.3.0`，将 `node_modules\sass-embedded-win32-x64\dart-sass\` 复制到 `D:\Tools\dart-sass\`，再加入用户级 `Path`。
-- 方式 B：直接全局安装 `npm install -g sass-embedded@2.3.0`（或从 GitHub Releases 下载官方 standalone `dart-sass`）。
-- 重开终端后执行 `sass --embedded --version`，确认输出含 `"implementationName": "dart-sass"`。
-
-> 注意：不要用纯 JS 版 `npm install sass` 代替，它不支持 `--embedded` 协议，Hugo 会报错 `got unexpected EOF when executing "sass"`。
-
-也可以用包管理器安装 Hugo Extended，安装后同样检查版本号和 `extended`：
-
-```powershell
-scoop install hugo-extended
-# 或
-winget install Hugo.Hugo.Extended
+```text
+content/posts/<slug>/
+├── index.zh-cn.md      # 中文正文（对应 /<slug>/）
+├── index.en.md         # 英文正文（对应 /en/<slug>/，可选）
+└── cover.png           # 同目录配图，front matter 直接写相对文件名
 ```
 
-Windows 上校验、解压、改 PATH 这类脚本优先用 PowerShell 7（`pwsh`）。本机的 Windows PowerShell 5.1 模块加载有问题（例如 `Get-FileHash` 不可用），在 5.1 里跑校验脚本会失败。
-
-> 代理提示：本机如开启 Clash fake-IP，`hugo --minify` 时 `x` shortcode 的 `resources.GetRemote` 可能因解析到 `198.18.x.x` 被 Hugo `security.http.urls` 拦截并打印 WARN（非致命）；不要把 fake-IP / 内网网段写进仓库安全白名单，GitHub Actions 环境不会出现该问题。
-
-## 克隆与初始化
+### 1. 新建文章
 
 ```bash
-git clone --recurse-submodules https://github.com/Aafff623/three-blog.git
-cd three-blog
+hugo new content posts/my-first-post/index.zh-cn.md
+# 需要英文版时：
+hugo new content posts/my-first-post/index.en.md
 ```
 
-已经克隆但没拉子模块时：
+默认模板位于 `archetypes/default.md`，自动生成：
+
+- `author: "threetwoa"`
+- `draft: true`
+- 常用字段：`title`、`date`、`description`、`tags`、`categories`、`featuredImage`、`featuredImagePreview`
+
+### 2. 本地预览与发布
 
 ```bash
-git submodule update --init --recursive
-```
-
-主题是 git submodule，克隆时不带 `--recurse-submodules` 会得到空的 `themes/LoveIt/`，构建会失败。
-
-## 本地预览与构建
-
-```bash
-hugo server -D          # 本地预览，含草稿，默认 http://localhost:1313/
+hugo server -D          # 本地预览，包含 draft: true 草稿（http://localhost:1313/）
 hugo --minify           # 生产构建，输出到 public/
 ```
 
-`-D` 会显示 `draft: true` 的文章；发布前把文章 Front Matter 里的 `draft` 改成 `false`。
+确认无误后将 `draft` 改为 `false`，提交并推送到 `main`，GitHub Actions 会自动构建部署。
 
-## VS Code + Front Matter CMS
+### 3. VS Code + Front Matter CMS
 
-打开项目后 VS Code 会提示安装 `.vscode/extensions.json` 里的推荐扩展：
+`.vscode/extensions.json` 与 `.vscode/tasks.json` 提供推荐扩展与 `Hugo: server` / `Hugo: build` 任务。
 
-- 强烈推荐：`budparr.language-hugo-vscode`（Hugo 语法高亮）、`eliostruyf.vscode-front-matter`（Front Matter CMS）、`yzhang.markdown-all-in-one`（Markdown 快捷键与目录）
-- 可选：`eamodio.gitlens`、`esbenp.prettier-vscode`、`shd101wyy.markdown-preview-enhanced`、`streetsidesoftware.code-spell-checker`
+`frontmatter.json` 已对齐 Page Bundle 模式：
 
-任务面板（`Terminal → Run Task`）里有：
-
-- `Hugo: server`：后台运行 `hugo server -D`
-- `Hugo: build`：运行 `hugo --minify`
-
-Front Matter CMS 配置在根目录 `frontmatter.json`：
-
-- 文章列表读取 `content/posts`，预览地址 `http://localhost:1313/posts/<slug>/`
-- 字段：`title`、`date`、`draft`、`description`、`tags`、`categories`、`cover`、`featuredImage`、`featuredImagePreview`
-- 图片上传目录是 `static/images`，上传后 Front Matter 里写 `/images/<文件名>`
-- 封面图：LoveIt 实际读取 `featuredImage`（文章头图）和 `featuredImagePreview`（列表缩略图）；`cover` 是通用占位字段，主题不读取
-- 草稿：在 Front Matter 面板切换 `draft`，或用列表里的 publish/unpublish 按钮
-- 预览前先跑 `Hugo: server` 任务
+- 内容目录：`content/posts`（`pageBundle: true`）
+- 预览地址：`http://localhost:1313/{{slug}}/`（与 `hugo.toml` 的 `[permalinks] posts = ":contentbasename"` 一致）
+- 字段：`title`、`date`、`draft`（默认 `true`）、`author`（默认 `threetwoa`）、`description`、`tags`、`categories`、`featuredImage`（头图）、`featuredImagePreview`（列表缩略图）
+- 已移除无效占位字段 `cover`
 
 ## 部署
 
-部署链路：GitHub Actions 构建 → `cloudflare/wrangler-action` 上传 `public/` 到 Cloudflare Pages 项目 `three-blog`（Direct Upload，不走 Cloudflare 的 Git 集成）。
+GitHub Actions（`.github/workflows/deploy.yml`）在 push 到 `main` 或手动 `workflow_dispatch` 时运行：
 
-`.github/workflows/deploy.yml` 在 push 到 `main` 或手动 `workflow_dispatch` 时触发：
-
-1. `actions/checkout@v4`，`submodules: recursive` 拉取 LoveIt（`fetch-depth: 0` 以支持 `enableGitInfo = true`）
-2. `peaceiris/actions-hugo@v3` 安装 Hugo Extended `0.167.0`
-3. `actions/setup-node@v4`（Node 24）+ `npm install -g sass-embedded@2.3.0` 安装 Dart Sass
+1. `actions/checkout@v4`（`submodules: recursive`、`fetch-depth: 0`）
+2. `peaceiris/actions-hugo@v3`（Hugo Extended `0.167.0`）
+3. `actions/setup-node@v4`（Node 24）+ `npm install -g sass-embedded@2.3.0`（Dart Sass）
 4. `hugo --minify --baseURL "https://blog.threetwoa.live/"`
-5. `wrangler pages deploy public --project-name=three-blog --branch=main`
+5. `cloudflare/wrangler-action@v3` 上传 `public/` 到 Cloudflare Pages 项目 `three-blog`（`--branch=main`）
 
-需要的仓库 secrets（已配置，不要提交到仓库）：
-
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
-
-`public/`、`resources/_gen/`、`.hugo_build.lock` 都在 `.gitignore` 里，构建产物不入库。Cloudflare Pages 项目、自定义域、DNS 和 secrets 不在本仓库维护范围内。
+仓库 Secrets（已配置，切勿提交到仓库）：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`。

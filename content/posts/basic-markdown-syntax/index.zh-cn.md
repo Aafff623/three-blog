@@ -4,7 +4,7 @@ title: "Markdown 基本语法"
 date: 2019-12-01T21:57:40+08:00
 lastmod: 2020-01-01T16:45:40+08:00
 draft: false
-author: "Dillon"
+author: "threetwoa"
 description: "这篇文章展示了基本的 Markdown 语法和格式."
 images: []
 resources:
@@ -24,7 +24,7 @@ lightbox: true
 {{< admonition >}}
 这篇文章借鉴了一篇很棒的[来自 Grav 的文章](https://learn.getgrav.org/content/markdown).
 
-如果你想了解 **Loveit** 主题的扩展 Markdown 语法, 请阅读[扩展 Markdown 语法页面](../theme-documentation-content#extended-markdown-syntax).
+如果你想了解 **LoveIt** 主题的扩展 Markdown 语法，请参阅 [LoveIt 官方仓库](https://github.com/dillonzq/LoveIt) 文档（本地演示文档已移除）。
 {{< /admonition >}}
 
 事实上, 编写 Web 内容很麻烦. [WYSIWYG]^(所见即所得) 编辑器帮助减轻了这一任务. 但通常会导致代码太糟, 或更糟糕的是, 网页也会很丑.
@@ -248,19 +248,19 @@ _渲染为斜体_
 在要引用的任何文本之前添加 `>`:
 
 ```markdown
-> **Fusion Drive** combines a hard drive with a flash storage (solid-state drive) and presents it as a single logical volume with the space of both drives combined.
+> **Fusion Drive** 将机械硬盘与闪存（固态硬盘）结合在一起，并对外呈现为一个整合两者容量的单一逻辑卷。
 ```
 
 呈现的输出效果如下:
 
-> **Fusion Drive** combines a hard drive with a flash storage (solid-state drive) and presents it as a single logical volume with the space of both drives combined.
+> **Fusion Drive** 将机械硬盘与闪存（固态硬盘）结合在一起，并对外呈现为一个整合两者容量的单一逻辑卷。
 
 输出的 HTML 看起来像这样:
 
 ```html
 <blockquote>
   <p>
-    <strong>Fusion Drive</strong> combines a hard drive with a flash storage (solid-state drive) and presents it as a single logical volume with the space of both drives combined.
+    <strong>Fusion Drive</strong> 将机械硬盘与闪存（固态硬盘）结合在一起，并对外呈现为一个整合两者容量的单一逻辑卷。
   </p>
 </blockquote>
 ```
@@ -422,16 +422,16 @@ odio non est accumsan facilisis. Aliquam id turpis in dolor tincidunt mollis ac 
 要创建任务列表, 请在任务列表项之前添加破折号 (`-`) 和带有空格的方括号 (`[ ]`). 要选择一个复选框，请在方括号之间添加 x (`[x]`).
 
 ```markdown
-- [x] Write the press release
-- [ ] Update the website
-- [ ] Contact the media
+- [x] 发布新闻稿
+- [ ] 更新网站
+- [ ] 联系媒体
 ```
 
 呈现的输出效果如下:
 
-- [x] Write the press release
-- [ ] Update the website
-- [ ] Contact the media
+- [x] 发布新闻稿
+- [ ] 更新网站
+- [ ] 联系媒体
 
 ## 9 代码
 
@@ -765,5 +765,5 @@ Content for chapter one.
 [id]: https://octodex.github.com/images/dojocat.jpg  "The Dojocat"
 
 {{< admonition tip >}}
-**LoveIt** 主题提供了一个包含更多功能的 [图片的 shortcode](../theme-documentation-extended-shortcodes#image).
+**LoveIt** 主题提供了包含更多功能的 `image` shortcode，可参阅 [LoveIt 官方仓库](https://github.com/dillonzq/LoveIt) 文档（本地演示文档已移除）。
 {{< /admonition >}}

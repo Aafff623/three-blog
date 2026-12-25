@@ -28,6 +28,7 @@ jobs:
           hugo-version: "0.167.0"
           extended: true
 
+      # Retained because basic-markdown-syntax still uses the LoveIt `style` shortcode (TOCSS-DART).
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

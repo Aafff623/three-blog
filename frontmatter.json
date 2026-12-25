@@ -4,7 +4,7 @@
     {
       "title": "posts",
       "path": "[[workspace]]/content/posts",
-      "previewPath": "/posts/{{slug}}",
+      "previewPath": "/{{slug}}",
       "trailingSlash": true
     }
   ],
@@ -14,8 +14,8 @@
   "frontMatter.taxonomy.contentTypes": [
     {
       "name": "default",
-      "pageBundle": false,
-      "previewPath": "/posts/{{slug}}",
+      "pageBundle": true,
+      "previewPath": "/{{slug}}",
       "fields": [
         {
           "title": "Title",
@@ -35,7 +35,13 @@
           "title": "Draft",
           "name": "draft",
           "type": "boolean",
-          "default": false
+          "default": true
+        },
+        {
+          "title": "Author",
+          "name": "author",
+          "type": "string",
+          "default": "threetwoa"
         },
         {
           "title": "Description",
@@ -51,11 +57,6 @@
           "title": "Categories",
           "name": "categories",
           "type": "categories"
-        },
-        {
-          "title": "Cover",
-          "name": "cover",
-          "type": "image"
         },
         {
           "title": "Featured Image (LoveIt 文章头图)",
