@@ -28,6 +28,14 @@ jobs:
           hugo-version: "0.167.0"
           extended: true
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Dart Sass
+        run: npm install -g sass-embedded@2.3.0
+
       - name: Build site
         run: hugo --minify --baseURL "https://blog.threetwoa.live/"
 

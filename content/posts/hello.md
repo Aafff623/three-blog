@@ -2,7 +2,7 @@
 title: "Hello, Three-Blog"
 date: 2026-12-25T11:02:42+08:00
 lastmod: 2026-12-25T11:02:42+08:00
-draft: false
+draft: true
 author: "Three"
 description: "Three-Blog 的第一篇文章：验证 Hugo + LoveIt 的渲染、代码高亮、目录和部署链路。"
 # 封面图：图片放到 static/images/ 下，然后填写路径，例如 "/images/hello.jpg"
