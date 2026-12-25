@@ -1,0 +1,154 @@
+baseURL = "https://blog.threetwoa.live/"
+title = "Three-Blog"
+theme = "LoveIt"
+
+# Hugo 0.158+ 用 locale 取代已弃用的 languageCode
+locale = "zh-cn"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+contentDir = "content"
+
+enableRobotsTXT = true
+enableEmoji = true
+
+# 分页（Hugo 0.128+ 使用 [pagination]，旧的顶层 paginate 已弃用）
+[pagination]
+  pagerSize = 10
+  path = "page"
+
+# 文章固定链接：/posts/<文件名>/
+[permalinks]
+  posts = "/posts/:contentbasename"
+
+# 导航菜单
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+    weight = 1
+  [[menu.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 2
+  [[menu.main]]
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+    weight = 3
+
+[params]
+  # 默认配色 ["auto", "light", "dark"]
+  defaultTheme = "auto"
+  dateFormat = "2006-01-02"
+  description = "Three-Blog，记录技术、阅读与生活。"
+  # 社交分享、统计、评论、搜索均不启用，保持纯静态
+  [params.author]
+    name = "Three"
+    email = ""
+    link = ""
+  [params.header]
+    desktopMode = "fixed"
+    mobileMode = "auto"
+    [params.header.title]
+      logo = ""
+      name = "Three-Blog"
+      pre = ""
+      post = ""
+      typeit = false
+  [params.footer]
+    enable = true
+    custom = ""
+    hugo = true
+    copyright = true
+    author = true
+    since = 2026
+    icp = ""
+    license = ""
+  [params.section]
+    paginate = 20
+    dateFormat = "01-02"
+    rss = 10
+  [params.list]
+    paginate = 20
+    dateFormat = "01-02"
+    rss = 10
+  [params.app]
+    title = "Three-Blog"
+    noFavicon = false
+    themeColor = "#ffffff"
+    themeColorDark = "#1b1c20"
+  [params.search]
+    enable = false
+  [params.home]
+    rss = 10
+    [params.home.profile]
+      enable = true
+      gravatarEmail = ""
+      avatarURL = ""
+      title = ""
+      subtitle = "Three-Blog"
+      typeit = false
+      extra = ""
+      social = []
+      disclaimer = ""
+    [params.home.posts]
+      enable = true
+      paginate = 10
+  [params.page]
+    hiddenFromHomePage = false
+    hiddenFromSearch = false
+    lightbox = true
+    linkToMarkdown = true
+    linkToCanonical = true
+    rssFullText = false
+    share = []
+    [params.page.toc]
+      enable = true
+      keepStatic = false
+      auto = true
+    [params.page.code]
+      copy = true
+      maxShownLines = 50
+      lineNos = false
+      wrap = false
+    [params.page.comment]
+      enable = false
+    [params.page.seo]
+      images = []
+      [params.page.seo.publisher]
+        name = "Three-Blog"
+        logoUrl = ""
+  [params.seo]
+    image = ""
+    thumbnailUrl = ""
+
+[markup]
+  [markup.highlight]
+    anchorLineNos = false
+    codeFences = true
+    guessSyntax = false
+    lineNos = false
+    lineNumbersInTable = true
+    noClasses = true
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      definitionList = true
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = true
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+[outputs]
+  home = ["HTML", "RSS"]
+  page = ["HTML", "markdown"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
