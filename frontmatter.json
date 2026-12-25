@@ -1,0 +1,74 @@
+{
+  "$schema": "https://frontmatter.codes/frontmatter.schema.json",
+  "frontMatter.content.pageFolders": [
+    {
+      "title": "posts",
+      "path": "[[workspace]]/content/posts",
+      "previewPath": "/posts/{{slug}}",
+      "trailingSlash": true
+    }
+  ],
+  "frontMatter.content.publicFolder": "static",
+  "frontMatter.preview.host": "http://localhost:1313",
+  "frontMatter.preview.trailingSlash": true,
+  "frontMatter.taxonomy.contentTypes": [
+    {
+      "name": "default",
+      "pageBundle": false,
+      "previewPath": "/posts/{{slug}}",
+      "fields": [
+        {
+          "title": "Title",
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "title": "Date",
+          "name": "date",
+          "type": "datetime",
+          "default": "{{now}}",
+          "required": true,
+          "isPublishDate": true
+        },
+        {
+          "title": "Draft",
+          "name": "draft",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "title": "Description",
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "title": "Tags",
+          "name": "tags",
+          "type": "tags"
+        },
+        {
+          "title": "Categories",
+          "name": "categories",
+          "type": "categories"
+        },
+        {
+          "title": "Cover",
+          "name": "cover",
+          "type": "image"
+        },
+        {
+          "title": "Featured Image (LoveIt 文章头图)",
+          "name": "featuredImage",
+          "type": "image",
+          "isPreviewImage": true
+        },
+        {
+          "title": "Featured Image Preview (LoveIt 列表缩略图)",
+          "name": "featuredImagePreview",
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}

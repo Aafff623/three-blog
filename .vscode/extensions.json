@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "budparr.language-hugo-vscode",
+    "eliostruyf.vscode-front-matter",
+    "yzhang.markdown-all-in-one",
+    "eamodio.gitlens",
+    "esbenp.prettier-vscode",
+    "shd101wyy.markdown-preview-enhanced",
+    "streetsidesoftware.code-spell-checker"
+  ],
+  "unwantedRecommendations": []
+}

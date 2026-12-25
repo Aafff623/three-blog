@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Hugo: server",
+      "type": "shell",
+      "command": "hugo server -D",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "hugo",
+        "pattern": {
+          "regexp": "^(ERROR|WARN)\\s+(\\d{4}/\\d{2}/\\d{2}\\s+\\d{2}:\\d{2}:\\d{2})\\s+(.*)$",
+          "severity": 1,
+          "file": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Building sites",
+          "endsPattern": "^Built in \\d+ ms$"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Hugo: build",
+      "type": "shell",
+      "command": "hugo --minify",
+      "isBackground": false,
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ]
+}
