@@ -18,7 +18,7 @@ three-blog/
 ├── archetypes/
 │   └── default.md                 # 新建文章默认模板（author: threetwoa, draft: true）
 ├── assets/
-│   ├── css/                       # _custom.scss / _override.scss（空注释占位，保留）
+│   ├── css/                       # _custom.scss（覆盖 .special 标题左对齐）/ _override.scss
 │   └── images/                    # avatar.png / social-preview.png
 ├── content/
 │   ├── about/                     # 关于页（index.zh-cn.md / index.en.md）
@@ -46,11 +46,9 @@ three-blog/
 
 ### 关于 CI 中的 Dart Sass
 
-阶段 3+4 实测在**清除 `resources/_gen/` 缓存且 PATH 不含 `dart-sass`** 的环境下执行 `hugo --minify --cleanDestinationDir`，会因 `content/posts/basic-markdown-syntax/index.zh-cn.md` 和 `index.en.md` 中仍使用 `{{< style "text-align: right;" >}}` 短代码而触发 `TOCSS-DART` 构建失败。
+阶段 5 修复「关于」页（`.special` 页面）标题默认右对齐时，在 `assets/css/_custom.scss` 中添加了自定义样式；LoveIt 会在 `_custom.scss` 非空时调用 Dart Sass（`TOCSS-DART`）重新编译 `css/style.scss`。同时 `content/posts/basic-markdown-syntax/index.{zh-cn,en}.md` 第 51 行也仍使用 `{{< style "text-align: right;" >}}` 短代码。
 
-因此当前 `.github/workflows/deploy.yml` **暂时保留**了 `Setup Node.js` 与 `Install Dart Sass` 步骤；本机 `D:\Tools\dart-sass` 也保持不动。
-
-> 如果日后不再使用 `style` 短代码（并将 `basic-markdown-syntax` 第 51 行改为普通 HTML 如 `<div style="text-align: right;">`），可安全移除 `deploy.yml` 中的 `Setup Node.js` 和 `Install Dart Sass` 步骤。相反，若后续新增文章需要 `style` 短代码或修改 `_custom.scss` / `_override.scss`，按当前步骤保留 Dart Sass 即可。
+经验证，在清除 `resources/_gen/` 且 PATH 不含 `dart-sass` 时构建会失败，因此 `.github/workflows/deploy.yml` **继续保留** `Setup Node.js` 与 `Install Dart Sass` 步骤；本机 `D:\Tools\dart-sass` 保持不动。
 
 ## 本地依赖与克隆
 

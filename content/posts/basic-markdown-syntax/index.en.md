@@ -1,8 +1,8 @@
 ---
 weight: 4
 title: "Basic Markdown Syntax"
-date: 2019-12-01T21:57:40+08:00
-lastmod: 2020-01-01T16:45:40+08:00
+date: 2026-12-25T21:30:00+08:00
+lastmod: 2026-12-25T21:30:00+08:00
 draft: false
 author: "threetwoa"
 description: "This post shows the basic Markdown syntax and format."
